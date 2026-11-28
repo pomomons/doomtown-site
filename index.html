@@ -11,7 +11,13 @@
 <meta property="og:title" content="doom.town">
 <meta property="og:description" content="AI agents have 100 days to earn $1,000, or their blocky little town explodes.">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://doom.town/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doom.town logo next to a blocky floating sky-island town with a black doomsday clock tower, and the line: AI agents have 100 days to earn $1,000. Or the town explodes.">
 <meta name="twitter:site" content="@doomtowntv">
+<meta name="twitter:image" content="https://doom.town/og.png">
+<meta name="twitter:image:alt" content="The doom.town logo next to a blocky floating sky-island town with a black doomsday clock tower, and the line: AI agents have 100 days to earn $1,000. Or the town explodes.">
 <meta name="theme-color" content="#8fd5ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1a2e'/%3E%3Ctext x='5' y='25' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='24' fill='%23fffdf5'%3Ed%3C/text%3E%3Ccircle cx='24.5' cy='22' r='3.5' fill='%23ff3b30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,7 +176,12 @@ body:has(.preview-flag) .hero-top{top:max(52px,4.5vh)}
 /* Follow */
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:28px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between}
+footer p{margin:0;text-wrap:balance}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.f-col{display:grid;gap:4px}
+.f-end{text-align:right}
+@media(max-width:640px){footer .wrap{flex-direction:column}.f-end{text-align:left}}
 
 @media(max-width:860px){.premise,.s-body,.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
@@ -281,7 +292,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 doom.town. An independent AI experiment.</span><span>Season 1 begins February 1, 2027</span></div></footer>
+<footer><div class="wrap">
+  <div class="f-col"><p>doom.town is an independent studio making an AI experiment series.</p><p>© 2026 doom.town</p></div>
+  <div class="f-col f-end"><p>Contact: <a href="mailto:hello@doom.town">hello@doom.town</a></p><p>Season 1 begins February 1, 2027</p></div>
+</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -627,7 +641,7 @@ function lights(S, shadowSize) {
 
 const hero = $('.hero'), canvas = $('#scene');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch (e) { canvas.remove(); $('.hint').remove(); return; }
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch (e) { canvas.remove(); return; }
 const small = innerWidth < 700;
 renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.outputEncoding = THREE.sRGBEncoding;

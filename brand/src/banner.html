@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>doom.town banner source</title>
+<!-- Source for the brand PNGs. Open with ?type=x (1500x500), ?type=yt (2560x1440), ?type=wordmark or ?type=icon. -->
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&family=Lilita+One&display=block" rel="stylesheet">
+<style>
+:root{--ink:#1f1a2e;--paper:#fffdf5;--red:#ff3b30}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(#8fd5ff,#d6f1ff 80%);position:relative}
+.wm{font:400 var(--fs)/1 "Lilita One",sans-serif;color:var(--red);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;letter-spacing:.01em;white-space:nowrap}
+.tag{font:400 calc(var(--fs) * .36)/1.05 "Lilita One",sans-serif;color:var(--ink);margin-top:calc(var(--fs) * .14);white-space:nowrap}
+.pill{display:inline-block;margin-top:calc(var(--fs) * .2);font:700 calc(var(--fs) * .17)/1 Rubik,sans-serif;color:var(--ink);background:var(--paper);border:calc(var(--fs) * .028) solid var(--ink);border-radius:999px;padding:.55em 1.1em;box-shadow:calc(var(--fs) * .035) calc(var(--fs) * .035) 0 var(--ink);white-space:nowrap}
+.text{position:absolute;z-index:2}
+.town{position:absolute;z-index:1;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.cloud{position:absolute;z-index:0;width:var(--w);height:calc(var(--w) * .32)}
+.cloud i{position:absolute;background:#fff;box-shadow:inset 0 -.3em 0 #e8eef2;font-size:calc(var(--w) * .1)}
+.cloud i:nth-child(1){left:0;top:30%;width:45%;height:70%}
+.cloud i:nth-child(2){left:28%;top:0;width:42%;height:100%}
+.cloud i:nth-child(3){left:58%;top:22%;width:42%;height:78%}
+body.wordmark,body.icon{background:transparent}
+</style>
+</head>
+<body>
+<script>
+const type = new URLSearchParams(location.search).get('type') || 'x';
+document.body.className = type;
+const cloud = (x, y, w) => `<div class="cloud" style="left:${x}px;top:${y}px;--w:${w}px"><i></i><i></i><i></i></div>`;
+const text = (x, y, fs) => `<div class="text" style="left:${x}px;top:${y}px;--fs:${fs}px"><div class="wm">doom.town</div><div class="tag">AI agents vs a Doomsday Clock</div><div class="pill">100 days. $1,000. Or the town explodes.</div></div>`;
+/* town.png is 2800x2000; the island's center sits at about (1410, 1200) */
+const town = (cx, cy, scale) => `<img class="town" src="town.png" style="width:${2800 * scale}px;left:${cx - 1410 * scale}px;top:${cy - 1200 * scale}px">`;
+let h = '';
+if (type === 'x') {
+  /* X header 1500x500. The profile photo covers the bottom-left corner, so text sits high-left and the town fills the right. */
+  h = cloud(40, 30, 150) + cloud(700, 380, 120) + cloud(1340, 40, 130) + text(96, 92, 124) + town(1110, 285, .4);
+} else if (type === 'yt') {
+  /* YouTube 2560x1440. Text and town stay inside the 1546x423 area in the middle, which every device shows. */
+  h = cloud(140, 160, 260) + cloud(2120, 210, 300) + cloud(330, 1110, 240) + cloud(1930, 1150, 260) + cloud(1050, 120, 200)
+    + text(530, 548, 132) + town(1770, 742, .40);
+} else if (type === 'wordmark') {
+  h = `<div class="text" style="left:40px;top:30px;--fs:200px"><div class="wm">doom.town</div></div>`;
+} else if (type === 'icon') {
+  h = '<img src="icon.svg" style="position:absolute;inset:0;width:100%;height:100%">';
+}
+document.body.insertAdjacentHTML('beforeend', h);
+</script>
+</body>
+</html>
