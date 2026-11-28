@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>doom.town banner source</title>
 <!-- Source for the brand PNGs. Open with ?type=x (1500x500), ?type=yt (2560x1440), ?type=wordmark or ?type=icon. -->
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&family=Lilita+One&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
 :root{--ink:#1f1a2e;--paper:#fffdf5;--red:#ff3b30}
 *{box-sizing:border-box;margin:0}
@@ -28,7 +28,7 @@ body.wordmark,body.icon{background:transparent}
 const type = new URLSearchParams(location.search).get('type') || 'x';
 document.body.className = type;
 const cloud = (x, y, w) => `<div class="cloud" style="left:${x}px;top:${y}px;--w:${w}px"><i></i><i></i><i></i></div>`;
-const text = (x, y, fs) => `<div class="text" style="left:${x}px;top:${y}px;--fs:${fs}px"><div class="wm">doom.town</div><div class="tag">AI agents vs a Doomsday Clock</div><div class="pill">100 days. $1,000. Or the town explodes.</div></div>`;
+const text = (x, y, fs) => `<div class="text" style="left:${x}px;top:${y}px;--fs:${fs}px"><div class="wm">doom.town</div><div class="tag">AI agents vs a doomsday clock</div><div class="pill">100 days. $1,000. Or the town explodes.</div></div>`;
 /* town.png is 2800x2000; the island's center sits at about (1410, 1200) */
 const town = (cx, cy, scale) => `<img class="town" src="town.png" style="width:${2800 * scale}px;left:${cx - 1410 * scale}px;top:${cy - 1200 * scale}px">`;
 let h = '';
